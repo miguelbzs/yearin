@@ -4,6 +4,7 @@
  */
 export const INICIALES = 3;
 export const TOPE = 5;
+export const AL_MES = 2;
 export const COSTE = { dia: 1, semana: 2 };
 export const MAX_SEGUIDOS = { dia: 2, semana: 1 };
 export const RECOMENDADOS = 3;
@@ -142,7 +143,7 @@ export function juntar(listas) {
 
 /* ---------- Restablecimientos ---------- */
 /**
- * Reserva común del año. Empieza en 3, suma 1 cada mes y 1 más por cada hábito diario que pasó
+ * Reserva común del año. Empieza en 3, suma 2 cada mes y 1 más por cada hábito diario que pasó
  * el mes entero sin huecos ni reparaciones. Nunca pasa de 5.
  */
 export function reserva(anio, fichas, reparaciones, hoy) {
@@ -153,7 +154,7 @@ export function reserva(anio, fichas, reparaciones, hoy) {
     if (p.fin < inicio || p.fin >= hoy) return;
     const limpios = fichas.filter(({ o, es }) => o.tipo === 'habito' && o.ritmo === 'dia' && aDia(o.inicio) <= p.ini
       && es.slice(p.ini - primero(anio), p.fin - primero(anio) + 1).every((e) => e.estado === 'hecho')).length;
-    sucesos.push({ dia: p.fin + 1, orden: 0, n: 1 + limpios });
+    sucesos.push({ dia: p.fin + 1, orden: 0, n: AL_MES + limpios });
   });
   sucesos.sort((a, b) => a.dia - b.dia || a.orden - b.orden);
   return sucesos.reduce((s, x) => Math.max(0, Math.min(TOPE, s + x.n)), INICIALES);

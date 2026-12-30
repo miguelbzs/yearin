@@ -71,7 +71,7 @@ test('la reserva empieza en 3, premia meses limpios y no pasa de 5', () => {
   assert.equal(M.reserva(2027, f(lleno, '2027-02-01'), [], D('2027-02-01')), 5);
   assert.equal(M.reserva(2027, f(lleno, '2027-12-31'), [], D('2027-12-31')), 5);
   const ap = dias('2027-01-01', '2027-01-31', ['2027-01-10']);
-  assert.equal(M.reserva(2027, f(ap, '2027-02-01', ['2027-01-10']), [{ hecha: '2027-01-11', coste: 1 }], D('2027-02-01')), 3, 'con una reparación solo llega el del mes');
+  assert.equal(M.reserva(2027, f(ap, '2027-02-01', ['2027-01-10']), [{ hecha: '2027-01-11', coste: 1 }], D('2027-02-01')), 4, 'con una reparación solo llegan los 2 del mes');
   assert.equal(M.reserva(2027, f(lleno, '2027-02-05'), [{ hecha: '2027-02-03', coste: 2 }], D('2027-02-05')), 3);
 });
 test('antes de que empiece el año todo está por llegar', () => {

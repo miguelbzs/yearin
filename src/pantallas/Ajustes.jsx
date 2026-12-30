@@ -70,7 +70,7 @@ export function Ajustes({ abierto, onCerrar, origen, avisar }) {
       <section className="bloque"><h3 className="titulo">Compartir</h3><p className="cuerpo yi-suave regla">Pasa el enlace para que otra persona use yearin. Tus objetivos no se comparten.</p><Boton variante="secundario" icono="share-2" onClick={compartir}>Compartir yearin</Boton></section>
       <section className="bloque"><h3 className="titulo">Sonido</h3><AjusteSonido /></section>
       <section className="bloque"><h3 className="titulo">Rachas</h3><div className="regla cuerpo yi-suave">
-        <p>Empiezas con 3 restablecimientos. Ganas 1 cada mes y 1 más por cada hábito diario que pase el mes entero sin huecos ni ayudas. Puedes guardar hasta 5.</p>
+        <p>Empiezas con 3 restablecimientos. Ganas 2 cada mes y 1 más por cada hábito diario que pase el mes entero sin huecos ni ayudas. Puedes guardar hasta 5.</p>
         <p>Salvar un día cuesta 1, con un máximo de dos seguidos. Salvar una semana cuesta 2. Los meses no se restablecen.</p>
         <p>Una celda restablecida conserva la racha, pero no cuenta como cumplida. Si solo olvidaste apuntar ayer, hazlo gratis.</p></div></section>
       {!enPrueba && <section className="bloque"><h3 className="titulo">Año de prueba</h3><p className="cuerpo yi-suave regla">Mira cómo se verá tu año con datos inventados y mueve la fecha a tu gusto. No cambia nada de lo tuyo.</p><Boton variante="secundario" icono="calendar-days" onClick={() => location.assign('/prueba')}>Abrir el año de prueba</Boton></section>}

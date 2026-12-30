@@ -10,7 +10,7 @@ Tus objetivos del año en una cuadrícula que se llena. Web instalable, en caste
 | Vista del año | Meses, semanas o días. Un objetivo no se ve por debajo de la unidad en la que se mide; las metas se ven por meses. |
 | Semanas | Siempre 52, de lunes a domingo. Los días sueltos de principio de año se suman a la primera: en 2027 va del 1 al 10 de enero. |
 | Apuntar | Hoy, ayer y cualquier día del periodo en curso. En una meta, hoy y ayer. |
-| Reserva | Empieza en 3. Suma 1 al mes y 1 más por cada hábito diario con el mes entero limpio. Tope de 5. |
+| Reserva | Empieza en 3. Suma 2 al mes y 1 más por cada hábito diario con el mes entero limpio. Tope de 5. |
 | Restablecer | Un día cuesta 1, con un máximo de 2 seguidos. Una semana cuesta 2. Un mes no se restablece. |
 | Plazo | Un día, hasta el siguiente, o dos si el siguiente está cumplido. Una semana, durante la siguiente. |
 | Celda restablecida | Conserva la racha, pero no cuenta como cumplida. |
