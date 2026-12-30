@@ -4,6 +4,7 @@ import { guardarObjetivo } from '../almacen.js';
 import { hayCuentas, usarCuenta } from '../cuenta.js';
 import { RECOMENDADOS } from '../motor.js';
 import { frecuencia, iconoDe } from '../textos.js';
+import { Logo } from '../Logo.jsx';
 import { Formulario } from './Formulario.jsx';
 import { Ajustes } from './Ajustes.jsx';
 
@@ -14,13 +15,13 @@ function consejo(fichas) {
   if (n === RECOMENDADOS) return 'Tres es un buen punto de partida.';
   return 'Para empezar, tres de categorías distintas. Puedes añadir los que quieras.';
 }
-export function Alta({ anio, hoy, fichas, otros, avisar, onListo, onTocar, onVolver }) {
+export function Alta({ anio, hoy, fichas, otros, avisar, onListo, onTocar, onVolver, onBienvenida }) {
   const [abierto, setAbierto] = useState(!fichas.length), [ajustes, setAjustes] = useState(false), cuenta = usarCuenta(), boton = useRef(null), lista = useRef(null);
   const quitar = (o) => { guardarObjetivo({ ...o, borrado: true }); avisar('Objetivo quitado', () => guardarObjetivo({ ...o, borrado: false })); if (fichas.length === 1) setAbierto(true); };
   return (
     <main className="pagina alta">
       <header>
-        <div className="barra-alta"><span className="marca">yearin</span>{hayCuentas && !cuenta.usuario && <button ref={boton} type="button" className="enlace etiqueta" onClick={() => setAjustes(true)}>Ya tengo cuenta</button>}{otros.length > 0 && <button type="button" className="enlace etiqueta" onClick={() => onVolver(otros.at(-1))}>Volver a {otros.at(-1)}</button>}</div>
+        <div className="barra-alta"><button type="button" className="logo-boton" aria-label="yearin, ver la bienvenida" onClick={onBienvenida}><Logo /></button>{hayCuentas && !cuenta.usuario && <button ref={boton} type="button" className="enlace etiqueta" onClick={() => setAjustes(true)}>Ya tengo cuenta</button>}{otros.length > 0 && <button type="button" className="enlace etiqueta" onClick={() => onVolver(otros.at(-1))}>Volver a {otros.at(-1)}</button>}</div>
         <TextoRevelado como="h1" className="anio">{String(anio)}</TextoRevelado>
         <p className="titulo entrada">¿Qué quieres que ocurra este año?</p>
         <p className="cuerpo yi-suave" aria-live="polite">{consejo(fichas)}</p>

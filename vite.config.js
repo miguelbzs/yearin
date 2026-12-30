@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   plugins: [react(), VitePWA({
     registerType: 'autoUpdate',
-    workbox: { globPatterns: ['**/*.{js,css,html,woff2,png}'], navigateFallback: '/index.html' },
+    workbox: { globPatterns: ['**/*.{js,css,html,woff2,png}'], globIgnores: ['compartir.png'], navigateFallback: '/index.html' },
     manifest: {
       name: 'yearin', short_name: 'yearin', description: 'Tus objetivos del año en una cuadrícula que se llena.', lang: 'es', id: '/', start_url: '/', scope: '/', display: 'standalone',
       background_color: '#fcf7f5', theme_color: '#fcf7f5', categories: ['productivity', 'lifestyle'],

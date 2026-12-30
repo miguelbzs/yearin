@@ -138,7 +138,7 @@ const COLS = { mes: 6, semana: 13 };
  * valores: de 0 a 1 por celda, o null si aún no había objetivos. hoy: índice de la celda en curso (-1 si el año no ha empezado).
  * hueco: celdas vacías antes del día 1. nombre(i): la fecha en palabras. reparadas: índices salvados con un restablecimiento.
  */
-export function Anio({ unidad = 'semana', valores = [], color = 'rojo', hoy = -1, hueco = 0, nombre, reparadas, cortos, onElegir, elegida = null, lectura = true, estatico = false, etiqueta, tramo = null }) {
+export function Anio({ unidad = 'semana', valores = [], color = 'rojo', hoy = -1, hueco = 0, nombre, reparadas, cortos, onElegir, elegida = null, lectura = true, estatico = false, etiqueta, tramo = null, lee = null }) {
   const [u, setU] = useState(unidad);
   const [fase, setFase] = useState('entra');
   const [foco, setFoco] = useState(null);
@@ -185,7 +185,7 @@ export function Anio({ unidad = 'semana', valores = [], color = 'rojo', hoy = -1
   }, [clave, u]);
   const masivo = useRef(null);
   const enMasa = useMemo(() => { const a = masivo.current; masivo.current = vals; if (!a) return false; let k = 0; for (let i = 0; i < n; i++) if ((a[i] || 0) !== (vals[i] || 0)) k++; return k > 2; }, [vals]);
-  const activo = clamp(foco ?? (u === unidad ? elegida : null) ?? h, 0, Math.max(0, n - 1));
+  const activo = clamp(foco ?? (u === unidad ? elegida : null) ?? lee ?? h, 0, Math.max(0, n - 1));
   const mover = (e) => {
     const c = u === 'dia' ? 0 : getComputedStyle(raiz.current).gridTemplateColumns.split(' ').length;
     const vert = u === 'dia' && getComputedStyle(raiz.current).gridAutoFlow.includes('row');

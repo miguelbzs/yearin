@@ -18,6 +18,10 @@ Tus objetivos del año en una cuadrícula que se llena. Web instalable, en caste
 
 Todas están en `src/motor.js`, con sus pruebas en `tests/motor.test.js`.
 
+## Logo
+
+La palabra «yearin» en Inter 760, con «in» en `rojo-500`. En la app es `src/Logo.jsx`; para usarlo fuera, `public/logo.svg`. Si cambia la dirección de la web, actualiza `og:url` y `og:image` en `index.html`.
+
 ## Desarrollo
 
 ```sh

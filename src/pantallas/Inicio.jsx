@@ -3,6 +3,7 @@ import { Anio, Boton, BotonIcono, celebrar, Cifra, Icono, Panel, RachaCorta, Sel
 import { apuntar, deshacerReparar, reparar } from '../almacen.js';
 import { aDia, aTexto, cabe, diaSemana, indice, juntar, periodos, primero, TOPE, ultimo, valoresEn } from '../motor.js';
 import { avanceTexto, CORTOS, fechaLarga, frecuencia, iconoDe, mayus, nombrePeriodo, num, plural, tramoFechas } from '../textos.js';
+import { Logo } from '../Logo.jsx';
 import { Ajustes } from './Ajustes.jsx';
 import { Apunte } from './Apunte.jsx';
 import { Detalle } from './Detalle.jsx';
@@ -67,7 +68,7 @@ function Periodo({ unidad, i, anio, fichas, hoy, onCerrar }) {
   );
 }
 
-export function Inicio({ anio, hoy, fichas, anios, reserva, avisar, onAnio }) {
+export function Inicio({ anio, hoy, fichas, anios, reserva, avisar, onAnio, onBienvenida }) {
   const finas = ['dia', 'semana', 'mes'].find((u) => fichas.some((f) => cabe(f.o, u))) || 'mes';
   const [unidad, setUnidad] = useState(finas === 'dia' ? 'semana' : finas), [celda, setCelda] = useState(null), [cual, setCual] = useState('hoy');
   const [abierto, setAbierto] = useState(null), [nuevo, setNuevo] = useState(false), [ajustes, setAjustes] = useState(false);
@@ -117,6 +118,8 @@ export function Inicio({ anio, hoy, fichas, anios, reserva, avisar, onAnio }) {
           {acabado && !anios.includes(sig - 1) && <Boton onClick={() => onAnio(sig - 1)}>Empezar {sig - 1}</Boton>}
         </div>
       </section>
+
+      <footer><button type="button" className="logo-boton" aria-label="yearin, ver la bienvenida" onClick={onBienvenida}><Logo /></button></footer>
 
       <Panel abierto={!!actual} onCerrar={() => setAbierto(null)} origen={refs.current[ult.current?.o.id]} titulo={ult.current?.o.titulo || ''}>
         {ult.current && <Detalle key={ult.current.o.id} ficha={ult.current} {...{ hoy, reserva, avisar }} onCerrar={() => setAbierto(null)} />}

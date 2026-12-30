@@ -9,10 +9,12 @@ input,button{font-family:inherit}
 .cabecera{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--e-5)}
 .cabecera p{margin-top:20px}
 .cabecera .fila{flex-wrap:nowrap}
-.marca{font-size:19px;line-height:24px;font-weight:760;letter-spacing:-.04em}
+.logo{font-size:26px;line-height:32px;font-weight:760;letter-spacing:-.03em}
+.logo>span{color:var(--rojo-500)}
+.logo-boton{appearance:none;border:0;background:none;padding:0 4px;margin-left:-4px;min-height:44px;color:inherit;cursor:pointer;border-radius:var(--r-s)}
 .enlace{appearance:none;border:0;background:none;color:var(--azul-500);cursor:pointer;min-height:44px;padding:0 4px;border-radius:var(--r-s)}
 .enlace:hover{color:var(--azul-600)}
-:is(.enlace,.dia,.tarjeta-objetivo):focus-visible,.categorias label:has(:focus-visible){outline:3px solid var(--azul-500);outline-offset:3px}
+:is(.enlace,.logo-boton,.dia,.tarjeta-objetivo):focus-visible,.categorias label:has(:focus-visible){outline:3px solid var(--azul-500);outline-offset:3px}
 .tarjeta{background:var(--arena-100);border-radius:var(--r-xl);padding:28px}
 .tarjeta .yi-campo-caja{background:var(--papel)}
 .bloque{display:grid;gap:var(--e-3);justify-items:start}
@@ -21,7 +23,7 @@ input,button{font-family:inherit}
 
 /* Alta */
 .alta{max-width:640px;gap:var(--e-6)}
-.barra-alta{display:flex;align-items:center;gap:var(--e-4);min-height:44px;margin-bottom:var(--e-6)}.barra-alta .marca{margin-right:auto}
+.barra-alta{display:flex;align-items:center;gap:var(--e-4);min-height:44px;margin-bottom:var(--e-6)}.barra-alta>:first-child{margin-right:auto}
 .entrada{margin:var(--e-5) 0 var(--e-2);text-wrap:balance}
 .elegidos{display:grid;gap:var(--e-2)}
 .elegidos li{display:flex;align-items:center;gap:14px;background:var(--arena-100);border-radius:var(--r-l);padding:12px;animation:yi-asoma 620ms var(--entra)}
@@ -38,6 +40,22 @@ input,button{font-family:inherit}
 .contador{display:flex;align-items:center;gap:var(--e-4);width:100%;max-width:400px}
 .contador>span{flex:1;display:grid;justify-items:center;text-align:center}
 .pareja{display:grid;grid-template-columns:1fr 1fr;gap:var(--e-4)}
+
+/* Bienvenida */
+main.bienvenida{gap:var(--e-8)}
+.bienvenida>header{margin-bottom:calc(var(--e-7)*-1)}
+.lema{font-size:clamp(46px,9.1vw,98px);line-height:.96;font-weight:760;letter-spacing:-.055em;text-wrap:balance}
+.entradilla{display:flex;justify-content:space-between;align-items:center;gap:var(--e-5);margin-top:var(--e-6);flex-wrap:wrap}
+.entradilla p{flex:1 1 300px;max-width:52ch}
+.bienvenida .titular+.regla{margin:var(--e-3) 0 var(--e-6)}
+.bienvenida .titular{text-wrap:balance}
+.ritmos{display:grid;gap:var(--e-7)}
+.ritmos li{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--e-6);align-items:center}
+.ritmos [data-unidad=mes] .yi-rejilla{grid-template-columns:repeat(12,minmax(0,1fr));padding:0;gap:var(--hueco-semana)}.ritmos [data-unidad=mes] .yi-celda::before{display:none}
+.ritmos [data-unidad=semana] .yi-rejilla{grid-template-columns:repeat(26,minmax(0,1fr));gap:5px}
+.demo{background:var(--arena-100);border-radius:var(--r-xl)}
+.demo .yi-racha{padding-bottom:0}
+.demo-mandos{display:flex;justify-content:space-between;align-items:center;gap:var(--e-3) var(--e-5);flex-wrap:wrap;padding:var(--e-4) 28px 28px}
 
 /* Inicio */
 .vista{display:flex;align-items:center;gap:var(--e-3) var(--e-5);flex-wrap:wrap;margin-top:var(--e-5)}
@@ -99,6 +117,9 @@ input,button{font-family:inherit}
 .fallo{position:sticky;bottom:0;background:var(--amarillo-500);padding:var(--e-4) 28px;text-align:center}
 
 @media(max-width:640px){
+ .bienvenida .entradilla{margin-top:var(--e-5)}.ritmos li{grid-template-columns:minmax(0,1fr);gap:var(--e-4)}.ritmos [data-unidad=semana] .yi-rejilla{grid-template-columns:repeat(13,minmax(0,1fr))}
+ .ritmos [data-unidad=dia] .yi-rejilla{grid-template-columns:repeat(27,minmax(0,1fr));gap:3px}
+ .demo{border-radius:32px}.demo-mandos{padding:var(--e-3) 20px 22px}.demo .yi-racha{padding:22px 20px 0}
  .pagina{padding:var(--e-5) 20px 110px;gap:var(--e-6)}
  .cabecera .anio,.alta .anio{font-size:80px}
  .titular{font-size:38px;line-height:40px}
