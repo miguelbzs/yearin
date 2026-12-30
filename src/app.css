@@ -42,7 +42,6 @@ input,button{font-family:inherit}
 
 /* Bienvenida */
 main.bienvenida{gap:var(--e-8)}
-.bienvenida>header{margin-bottom:calc(var(--e-7)*-1)}
 .lema{font-size:clamp(46px,9.1vw,98px);line-height:.96;font-weight:760;letter-spacing:-.055em;text-wrap:balance}
 .entradilla{display:flex;justify-content:space-between;align-items:center;gap:var(--e-5);margin-top:var(--e-6);flex-wrap:wrap}
 .entradilla p{flex:1 1 300px;max-width:52ch}
@@ -52,9 +51,11 @@ main.bienvenida{gap:var(--e-8)}
 .ritmos li{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--e-6);align-items:center}
 .ritmos [data-unidad=mes] .yi-rejilla{grid-template-columns:repeat(12,minmax(0,1fr));padding:0;gap:var(--hueco-semana)}.ritmos [data-unidad=mes] .yi-celda::before{display:none}
 .ritmos [data-unidad=semana] .yi-rejilla{grid-template-columns:repeat(26,minmax(0,1fr));gap:5px}
-.demo{background:var(--arena-100);border-radius:var(--r-xl)}
-.demo .yi-racha{padding-bottom:0}
-.demo-mandos{display:flex;justify-content:space-between;align-items:center;gap:var(--e-3) var(--e-5);flex-wrap:wrap;padding:var(--e-4) 28px 28px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e-5);max-width:640px;background:var(--arena-100);border-radius:var(--r-xl);padding:28px;container-type:inline-size}
+.demo-alto{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--e-3) var(--e-5);flex-wrap:wrap}
+.demo-cifra{display:flex;align-items:baseline;gap:10px}
+.demo-pie{display:grid;justify-items:start;gap:var(--e-4)}
+.demo-pie p{text-wrap:pretty;overflow:hidden;min-height:50px}.demo-pie p>span{display:block;animation:yi-ayuda 380ms var(--entra)}
 
 /* Inicio */
 .vista{display:flex;align-items:center;gap:var(--e-3) var(--e-5);flex-wrap:wrap;margin-top:var(--e-5)}
@@ -134,7 +135,7 @@ body:has(.mandos) .pagina{padding-bottom:calc(var(--mandos,180px) + 60px)}
 @media(max-width:640px){
  .bienvenida .entradilla{margin-top:var(--e-5)}.ritmos li{grid-template-columns:minmax(0,1fr);gap:var(--e-4)}.ritmos [data-unidad=semana] .yi-rejilla{grid-template-columns:repeat(13,minmax(0,1fr))}
  .ritmos [data-unidad=dia] .yi-rejilla{grid-template-columns:repeat(27,minmax(0,1fr));gap:3px}
- .demo{border-radius:32px}.demo-mandos{padding:var(--e-3) 20px 22px}.demo .yi-racha{padding:22px 20px 0}
+ .demo{border-radius:32px;padding:22px 20px}
  .pagina{padding:var(--e-5) 20px 110px;gap:var(--e-6)}
  .cabecera .anio,.alta .anio{font-size:80px}
  .titular{font-size:38px;line-height:40px}
