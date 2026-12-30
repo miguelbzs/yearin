@@ -1,0 +1,85 @@
+/* Generado desde tokens.json del sistema yearin. */
+@font-face{font-family:"Inter";src:url("/fonts/Inter-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Inter";src:url("/fonts/Inter-latin-ext.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+2C60-2C7F}
+:root{--font-inter:Inter, system-ui, sans-serif;
+--papel:#fcf7f5;
+--arena-100:#f6efeb;
+--arena-200:#eae0da;
+--arena-300:#d7cbc5;
+--arena-400:#bbaea7;
+--tinta-400:#8e8079;
+--tinta-500:#6d6059;
+--tinta-600:#594d46;
+--tinta-700:#463a34;
+--tinta-800:#322822;
+--tinta-900:#1f1612;
+--rojo-50:#fff0ee;
+--rojo-100:#ffe2dc;
+--rojo-200:#fec7bc;
+--rojo-300:#fe8672;
+--rojo-400:#f8533b;
+--rojo-500:#e62000;
+--rojo-600:#bd1900;
+--rojo-700:#880e00;
+--rojo-800:#600600;
+--rojo-900:#3c0100;
+--sobre-rojo:#ffffff;
+--azul-50:#eff4fe;
+--azul-100:#deeaff;
+--azul-200:#b9d2ff;
+--azul-300:#84aefa;
+--azul-400:#4983f4;
+--azul-500:#0051e4;
+--azul-600:#0040bb;
+--azul-700:#003094;
+--azul-800:#00216e;
+--azul-900:#001448;
+--amarillo-50:#fdf5e3;
+--amarillo-100:#fbeec9;
+--amarillo-200:#fbe3a3;
+--amarillo-300:#fad779;
+--amarillo-400:#f8c949;
+--amarillo-500:#f2bb0d;
+--amarillo-600:#b38507;
+--amarillo-700:#775300;
+--amarillo-800:#523700;
+--amarillo-900:#322004;
+--hueco-dia:3px;
+--hueco-semana:8px;
+--e-1:4px;
+--e-2:8px;
+--e-3:12px;
+--e-4:16px;
+--e-5:24px;
+--e-6:32px;
+--e-7:48px;
+--e-8:80px;
+--r-celda:30%;
+--r-s:10px;
+--r-m:18px;
+--r-l:28px;
+--r-xl:40px;
+--r-pastilla:999px;
+--d-toque:90ms;
+--d-color:150ms;
+--d-firme:164ms;
+--d-muelle:298ms;
+--d-panel:520ms;
+--d-amplio:677ms;
+--d-ola:700ms;
+--entra:cubic-bezier(0, 0, 0.3, 1);
+--mueve:cubic-bezier(0.4, 0.14, 0.3, 1);
+--sale:cubic-bezier(0.4, 0.14, 1, 1);
+--muelle-firme:linear(0,0.024,0.084,0.165,0.255,0.348,0.438,0.522,0.599,0.667,0.727,0.778,0.822,0.858,0.889,0.913,0.934,0.95,0.963,0.973,0.981,0.987,0.991,0.994,0.997,0.999,1);
+--muelle:linear(0,0.04,0.137,0.265,0.404,0.539,0.661,0.766,0.853,0.92,0.97,1.005,1.027,1.04,1.045,1.045,1.042,1.037,1.031,1.024,1.018,1.013,1.009,1.005,1.002,1.0,1);
+--muelle-amplio:linear(0,0.064,0.219,0.413,0.611,0.787,0.927,1.028,1.091,1.121,1.126,1.114,1.093,1.068,1.043,1.022,1.005,0.994,0.987,0.984,0.984,0.986,0.989,0.992,0.995,0.998,1)}
+.anio{font-size:96px;line-height:0.92;font-weight:760;letter-spacing:-0.055em}
+.titular{font-size:48px;line-height:50px;font-weight:720;letter-spacing:-0.04em}
+.titulo{font-size:28px;line-height:32px;font-weight:680;letter-spacing:-0.028em}
+.subtitulo{font-size:19px;line-height:24px;font-weight:640;letter-spacing:-0.016em}
+.cuerpo{font-size:16px;line-height:25px;font-weight:400;letter-spacing:-0.006em}
+.cuerpo-fuerte{font-size:16px;line-height:24px;font-weight:620;letter-spacing:-0.01em}
+.etiqueta{font-size:14px;line-height:20px;font-weight:560;letter-spacing:-0.003em}
+.nota{font-size:13px;line-height:18px;font-weight:450;letter-spacing:0em}
+.cifra{font-size:56px;line-height:60px;font-weight:740;letter-spacing:-0.05em;font-variant-numeric:tabular-nums}
+.cifra-menor{font-size:22px;line-height:28px;font-weight:680;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
