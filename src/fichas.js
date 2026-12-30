@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { usarDatos } from './almacen.js';
+import { enPrueba, usarDatos } from './almacen.js';
+import { usarPrueba } from './prueba.js';
 import * as M from './motor.js';
 import { COLORES } from './textos.js';
 
 /** Hoy, en el calendario de la persona. Se actualiza si la app se queda abierta y cambia el día. */
-export function usarHoy() {
+export const usarHoy = enPrueba ? () => usarPrueba().hoy : usarHoyReal;
+function usarHoyReal() {
   const [hoy, setHoy] = useState(() => M.diaDe());
   useEffect(() => {
     const ver = () => setHoy(M.diaDe()), t = setInterval(ver, 30000);

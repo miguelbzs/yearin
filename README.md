@@ -20,7 +20,11 @@ Todas están en `src/motor.js`, con sus pruebas en `tests/motor.test.js`.
 
 ## Logo
 
-La palabra «yearin» en Inter 760, con «in» en `rojo-500`. En la app es `src/Logo.jsx`; para usarlo fuera, `public/logo.svg`. Si cambia la dirección de la web, actualiza `og:url` y `og:image` en `index.html`.
+La palabra «yearin» con el dibujo de Inter 760 y la «y» acabada en flecha, siempre en un solo color. La «y» sola, en `papel` sobre `rojo-500`, es el icono de la app. En la app es `src/Logo.jsx`; para usarlo fuera, `public/logo.svg`. Si cambia la dirección de la web, actualiza `og:url` y `og:image` en `index.html`.
+
+## Año de prueba
+
+`/prueba` abre la app con datos inventados y una barra para mover la fecha. No toca los datos de la persona ni su cuenta. Está en `src/prueba.js`.
 
 ## Desarrollo
 

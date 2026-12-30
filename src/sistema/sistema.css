@@ -89,10 +89,10 @@ input:checked~.yi-casilla path{stroke-dashoffset:0;transition:stroke-dashoffset 
 .yi-paso-meta{margin-left:auto;color:var(--tinta-500);white-space:nowrap}
 
 /* Campo */
-.yi-campo{display:grid;gap:8px}
+.yi-campo{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:8px}
 .yi-campo-caja{display:flex;align-items:center;background:var(--arena-100);border-radius:var(--r-m);box-shadow:inset 0 0 0 1.5px var(--tinta-400);transition:box-shadow var(--d-muelle) var(--mueve),border-radius var(--d-muelle) var(--muelle)}
 .yi-campo-caja:focus-within{box-shadow:inset 0 0 0 3px var(--azul-500);border-radius:26px}
-.yi-campo input{flex:1;min-width:0;border:0;background:none;outline:0;color:var(--tinta-900);height:56px;padding:0 18px}
+.yi-campo input{flex:1;min-width:0;width:100%;border:0;background:none;outline:0;color:var(--tinta-900);height:56px;padding:0 18px}
 .yi-campo input::placeholder{color:var(--tinta-500);opacity:1}
 .yi-campo-suf{padding-right:18px;color:var(--tinta-500)}
 .yi-campo-ayuda{display:block;min-height:18px;overflow:hidden;color:var(--tinta-500)}

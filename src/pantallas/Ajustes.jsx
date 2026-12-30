@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AjusteSonido, Boton, Campo, Panel, Paso, Selector } from '../sistema/index.jsx';
-import { almacen } from '../almacen.js';
+import { almacen, enPrueba } from '../almacen.js';
 import { borrarCuenta, crear, entrar, hayCuentas, salir, usarCuenta } from '../cuenta.js';
 
 let instalador = null; const oyentes = new Set();
@@ -73,6 +73,7 @@ export function Ajustes({ abierto, onCerrar, origen, avisar }) {
         <p>Empiezas con 3 restablecimientos. Ganas 1 cada mes y 1 más por cada hábito diario que pase el mes entero sin huecos ni ayudas. Puedes guardar hasta 5.</p>
         <p>Salvar un día cuesta 1, con un máximo de dos seguidos. Salvar una semana cuesta 2. Los meses no se restablecen.</p>
         <p>Una celda restablecida conserva la racha, pero no cuenta como cumplida. Si solo olvidaste apuntar ayer, hazlo gratis.</p></div></section>
+      {!enPrueba && <section className="bloque"><h3 className="titulo">Año de prueba</h3><p className="cuerpo yi-suave regla">Mira cómo se verá tu año con datos inventados y mueve la fecha a tu gusto. No cambia nada de lo tuyo.</p><Boton variante="secundario" icono="calendar-days" onClick={() => location.assign('/prueba')}>Abrir el año de prueba</Boton></section>}
       <section className="bloque"><h3 className="titulo">Tus datos</h3><Boton variante="secundario" icono="download" onClick={exportar}>Descargar mis datos</Boton></section>
     </Panel>
   );

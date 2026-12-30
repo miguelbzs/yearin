@@ -1,10 +1,10 @@
 /** Cuenta opcional con Supabase. Sin las dos variables de entorno, la app funciona igual pero solo en este dispositivo. */
 import { useSyncExternalStore } from 'react';
-import { almacen } from './almacen.js';
+import { almacen, enPrueba } from './almacen.js';
 import { sincronizar } from './sincronia.js';
 
 const URL = import.meta.env.VITE_SUPABASE_URL, LLAVE = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-export const hayCuentas = !!(URL && LLAVE);
+export const hayCuentas = !!(URL && LLAVE) && !enPrueba;
 let foto = { lista: !hayCuentas, usuario: null, correo: null, copia: 'reposo' };
 const oyentes = new Set();
 const poner = (x) => { foto = { ...foto, ...x }; oyentes.forEach((f) => f()); };

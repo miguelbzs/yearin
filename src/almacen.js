@@ -2,19 +2,21 @@
 import { useSyncExternalStore } from 'react';
 
 const CLAVE = 'yearin-datos';
+/** En /prueba los datos son inventados y solo viven en memoria. */
+export const enPrueba = typeof location !== 'undefined' && /^\/prueba\/?$/.test(location.pathname);
 const vacio = () => ({ objetivos: {}, apuntes: {}, reparaciones: {}, sucios: {}, dueno: null, cursor: null });
 const leer = () => { try { return { ...vacio(), ...JSON.parse(localStorage.getItem(CLAVE)) }; } catch { return vacio(); } };
-let datos = typeof localStorage === 'undefined' ? vacio() : leer();
+let datos = enPrueba || typeof localStorage === 'undefined' ? vacio() : leer();
 let falloGuardar = false;
 const oyentes = new Set(), alCambiar = new Set();
 
 function poner(n, propio = true) {
   datos = n;
-  try { localStorage.setItem(CLAVE, JSON.stringify(datos)); falloGuardar = false; } catch { falloGuardar = true; }
+  if (!enPrueba) try { localStorage.setItem(CLAVE, JSON.stringify(datos)); falloGuardar = false; } catch { falloGuardar = true; }
   oyentes.forEach((f) => f());
   if (propio) alCambiar.forEach((f) => f());
 }
-if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === CLAVE || e.key === null) { datos = leer(); oyentes.forEach((f) => f()); } });
+if (typeof window !== 'undefined' && !enPrueba) window.addEventListener('storage', (e) => { if (e.key === CLAVE || e.key === null) { datos = leer(); oyentes.forEach((f) => f()); } });
 
 export const claveDe = { objetivos: (f) => f.id, apuntes: (f) => f.objetivo_id + '|' + f.fecha, reparaciones: (f) => f.objetivo_id + '|' + f.periodo };
 export const almacen = {
@@ -52,6 +54,8 @@ export const almacen = {
     Object.keys(claveDe).forEach((t) => Object.entries(datos[t]).forEach(([k, f]) => { sucios[t + '|' + k] = f.actualizado; }));
     poner({ ...datos, dueno: usuario, sucios, cursor: null }, false);
   },
+  /** Sustituye todos los datos. Solo para el año de prueba. */
+  cargar: (n) => { if (enPrueba) poner(n, false); },
   vaciar: () => poner(vacio(), false),
 };
 export const usarDatos = () => useSyncExternalStore(almacen.suscribir, almacen.estado, almacen.estado);

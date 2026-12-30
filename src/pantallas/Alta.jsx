@@ -13,7 +13,7 @@ function consejo(fichas) {
   if (n > RECOMENDADOS) return `Llevas ${n}. Puedes seguir, aunque con tres suele ser más fácil no soltar ninguno.`;
   if (n > 1 && distintas === 1) return 'Son de la misma categoría. Repartirlos ayuda a que no compitan entre sí.';
   if (n === RECOMENDADOS) return 'Tres es un buen punto de partida.';
-  return 'Para empezar, tres de categorías distintas. Puedes añadir los que quieras.';
+  return 'Para empezar, tres propósitos de categorías distintas. Puedes añadir los que quieras.';
 }
 export function Alta({ anio, hoy, fichas, otros, avisar, onListo, onTocar, onVolver, onBienvenida }) {
   const [abierto, setAbierto] = useState(!fichas.length), [ajustes, setAjustes] = useState(false), cuenta = usarCuenta(), boton = useRef(null), lista = useRef(null);
