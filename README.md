@@ -37,7 +37,7 @@ npm run build
 
 ## Publicar
 
-**Cloudflare.** En Workers y Pages, crea una aplicación importando este repositorio. Orden de construcción: `npm run build`. Orden de publicación: `npx wrangler deploy`. Cada envío a `main` publica una versión nueva.
+**Cloudflare.** En Workers y Pages, crea una aplicación importando este repositorio. La orden de publicación es `npx wrangler deploy`, que también construye la web; la de construcción puede quedar vacía. No hace falta añadir variables: la conexión con Supabase está en `.env`. Cada envío a `main` publica una versión nueva.
 
 **Supabase.** El proyecto y las tablas ya existen. Falta, en Authentication:
 
