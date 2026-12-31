@@ -5,7 +5,10 @@ import './sistema/sistema.css';
 import './app.css';
 import { App } from './App.jsx';
 import { iniciarCuenta } from './cuenta.js';
+import { recibirMudanza } from './mudanza.js';
 
 registerSW({ immediate: true });
-iniciarCuenta();
-createRoot(document.getElementById('raiz')).render(<App />);
+recibirMudanza().then(() => {
+  iniciarCuenta();
+  createRoot(document.getElementById('raiz')).render(<App />);
+});

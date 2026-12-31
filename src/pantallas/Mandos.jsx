@@ -33,7 +33,7 @@ export function Mandos() {
           <div className="bloque"><span className="etiqueta">Constancia</span><Selector etiqueta="Constancia" opciones={[{ valor: 'constante', texto: 'Alta' }, { valor: 'normal', texto: 'Normal' }, { valor: 'irregular', texto: 'Baja' }]} valor={perfil} onCambio={(x) => prueba.empezar({ perfil: x })} /></div>
           {mios && <div className="bloque"><span className="etiqueta">Objetivos</span><Selector etiqueta="Objetivos" opciones={[{ valor: 'ejemplo', texto: 'De ejemplo' }, { valor: 'mios', texto: 'Los míos' }]} valor={origen} onCambio={(x) => prueba.empezar({ origen: x })} /></div>}
           <p className="nota">Los días pasados se inventan. Puedes tocar todo: nada se guarda ni cambia tus datos. Si vuelves atrás, se borra lo que hayas apuntado después.</p>
-          <div className="fila"><Boton variante="secundario" onClick={() => prueba.empezar()}>Deshacer mis cambios</Boton><Boton variante="secundario" onClick={() => location.assign('/')}>Salir</Boton></div>
+          <div className="fila"><Boton variante="secundario" onClick={() => prueba.empezar()}>Deshacer mis cambios</Boton><Boton variante="secundario" onClick={() => location.assign(import.meta.env.BASE_URL)}>Salir</Boton></div>
         </div>}
       </div>
     </aside>

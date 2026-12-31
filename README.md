@@ -24,13 +24,13 @@ La palabra «yearin» con el dibujo de Inter 760 y la «y» acabada en flecha, s
 
 ## Año de prueba
 
-`/prueba` abre la app con datos inventados y una barra para mover la fecha. No toca los datos de la persona ni su cuenta. Está en `src/prueba.js`.
+`/yearin/prueba` abre la app con datos inventados y una barra para mover la fecha. No toca los datos de la persona ni su cuenta. Está en `src/prueba.js`.
 
 ## Desarrollo
 
 ```sh
 npm install
-npm run dev     # http://localhost:5173
+npm run dev     # http://localhost:5173/yearin/
 npm test        # reglas, sincronización y permisos de la base de datos
 npm run build
 ```
@@ -43,13 +43,17 @@ npm run build
 | `src/sistema` | Componentes y tokens del sistema de diseño yearin |
 | `supabase/migrations` | Tablas y permisos |
 
+## Dirección
+
+La app vive en `miguelbzs.com/yearin/`. La ruta y la carpeta base están en `wrangler.jsonc` (`routes`, `base_path`) y en `vite.config.js` (`base`); en el código se usa siempre `import.meta.env.BASE_URL`. La dirección antigua, `yearin.miguelbourod.workers.dev`, lleva a la nueva con los datos de ese navegador (`mudanza/worker.js` los envía y `src/mudanza.js` los recoge).
+
 ## Publicar
 
 **Cloudflare.** En Workers y Pages, crea una aplicación importando este repositorio. La orden de publicación es `npx wrangler deploy`, que también construye la web; la de construcción puede quedar vacía. No hace falta añadir variables: la conexión con Supabase está en `.env`. Cada envío a `main` publica una versión nueva.
 
 **Supabase.** El proyecto y las tablas ya existen. Falta, en Authentication:
 
-1. En URL Configuration, poner la dirección de Cloudflare como Site URL.
+1. En URL Configuration, poner `https://miguelbzs.com/yearin/` como Site URL y en Redirect URLs.
 2. En Sign In / Providers, Email: desactivar *Confirm email*, o configurar un servidor de correo propio. El correo de prueba de Supabase envía muy pocos mensajes por hora.
 3. Subir a 8 la longitud mínima de la contraseña.
 

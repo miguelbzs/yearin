@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 
 const CLAVE = 'yearin-datos';
 /** En /prueba los datos son inventados y solo viven en memoria. */
-export const enPrueba = typeof location !== 'undefined' && /^\/prueba\/?$/.test(location.pathname);
+export const enPrueba = typeof location !== 'undefined' && /\/prueba\/?$/.test(location.pathname);
 const vacio = () => ({ objetivos: {}, apuntes: {}, reparaciones: {}, sucios: {}, dueno: null, cursor: null });
 const leer = () => { try { return { ...vacio(), ...JSON.parse(localStorage.getItem(CLAVE)) }; } catch { return vacio(); } };
 let datos = enPrueba || typeof localStorage === 'undefined' ? vacio() : leer();
@@ -56,6 +56,12 @@ export const almacen = {
   },
   /** Sustituye todos los datos. Solo para el año de prueba. */
   cargar: (n) => { if (enPrueba) poner(n, false); },
+  /** Datos de la dirección antigua. Solo entran si aquí no hay ninguno. */
+  traer(n) {
+    if (enPrueba || Object.keys(datos.objetivos).length) return false;
+    poner({ ...vacio(), objetivos: n.objetivos, apuntes: n.apuntes, reparaciones: n.reparaciones, sucios: n.sucios || {}, dueno: n.dueno || null, cursor: n.cursor || null }, false);
+    return true;
+  },
   vaciar: () => poner(vacio(), false),
 };
 export const usarDatos = () => useSyncExternalStore(almacen.suscribir, almacen.estado, almacen.estado);

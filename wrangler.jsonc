@@ -4,5 +4,12 @@
   "compatibility_date": "2026-12-01",
   // La web se construye sola antes de publicar, aunque en Cloudflare no se indique ninguna orden.
   "build": { "command": "npm run build" },
-  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+  // La app vive en miguelbzs.com/yearin/. La dirección antigua (workers.dev) sigue activa solo para llevar allí a la gente.
+  "routes": [
+    { "pattern": "miguelbzs.com/yearin", "zone_name": "miguelbzs.com" },
+    { "pattern": "miguelbzs.com/yearin/*", "zone_name": "miguelbzs.com" }
+  ],
+  "workers_dev": true,
+  "main": "mudanza/worker.js",
+  "assets": { "directory": "./dist", "base_path": "/yearin", "not_found_handling": "single-page-application" }
 }

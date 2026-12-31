@@ -9,7 +9,7 @@ import { Alta } from './pantallas/Alta.jsx';
 import { Mandos } from './pantallas/Mandos.jsx';
 import { Inicio } from './pantallas/Inicio.jsx';
 
-const RUTA = '/bienvenida', instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const BASE = import.meta.env.BASE_URL, RUTA = BASE + 'bienvenida', instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const aniosDe = (d) => [...new Set(Object.values(d.objetivos).filter((o) => !o.borrado).map((o) => o.anio))];
 
 export function App() {
@@ -35,7 +35,7 @@ export function App() {
   useEffect(() => {
     if (!cuenta.usuario || tocada.current) return;
     const anios = aniosDe(datos);
-    if (alta && anios.length) { setAnio(anioInicial(hoy, anios)); setAlta(false); if (saluda) ir('/'); }
+    if (alta && anios.length) { setAnio(anioInicial(hoy, anios)); setAlta(false); if (saluda) ir(BASE); }
   }, [cuenta.usuario, cuenta.copia]);
   // si no queda ningún objetivo, se vuelve al alta
   useEffect(() => { if (!vista.fichas.length) { tocada.current = false; setAlta(true); } }, [vista.fichas.length, anio]);
@@ -45,7 +45,7 @@ export function App() {
   return (
     <>
       {saluda
-        ? <Bienvenida {...{ anio, hoy, avisar }} dentro={!alta} onEmpezar={() => ir('/')} />
+        ? <Bienvenida {...{ anio, hoy, avisar }} dentro={!alta} onEmpezar={() => ir(BASE)} />
         : alta
         ? <Alta key={anio} {...{ anio, hoy, avisar }} onBienvenida={() => ir(RUTA)} fichas={vista.fichas} otros={vista.anios.filter((a) => a !== anio)} onVolver={(a) => { setAnio(a); setAlta(false); }} onTocar={() => { tocada.current = true; }} onListo={() => { tocada.current = false; setAlta(false); }} />
         : <Inicio key={anio} {...{ anio, hoy, avisar }} {...vista} onBienvenida={() => ir(RUTA)} onAnio={(a) => { setAnio(a); if (!vista.anios.includes(a)) setAlta(true); }} />}
