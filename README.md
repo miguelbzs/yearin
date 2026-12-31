@@ -53,7 +53,7 @@ La app vive en `miguelbzs.com/yearin/`. La ruta y la carpeta base están en `wra
 
 **Supabase.** El proyecto y las tablas ya existen. Falta, en Authentication:
 
-1. En URL Configuration, poner `https://miguelbzs.com/yearin/` como Site URL y en Redirect URLs.
+1. En URL Configuration, poner `https://miguelbzs.com/yearin/app` como Site URL y en Redirect URLs (hoy abre la app igual que `/yearin/`; quedará para la app cuando haya pantalla de bienvenida).
 2. En Sign In / Providers, Email: desactivar *Confirm email*, o configurar un servidor de correo propio. El correo de prueba de Supabase envía muy pocos mensajes por hora.
 3. Subir a 8 la longitud mínima de la contraseña.
 

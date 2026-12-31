@@ -28,7 +28,7 @@ const FRASES = {
 const frase = (e) => FRASES[e?.code] || 'No se ha podido conectar. Prueba otra vez.';
 async function entrada(metodo, email, password) {
   try {
-    const { data, error } = await (await cliente()).auth[metodo]({ email, password, ...(metodo === 'signUp' && { options: { emailRedirectTo: location.origin + import.meta.env.BASE_URL } }) });
+    const { data, error } = await (await cliente()).auth[metodo]({ email, password, ...(metodo === 'signUp' && { options: { emailRedirectTo: location.origin + import.meta.env.BASE_URL + 'app' } }) });
     if (error) return { error: frase(error) };
     if (!data.session) return { aviso: 'Te hemos enviado un correo. Ábrelo para confirmar la cuenta y entra después.' };
     return {};
